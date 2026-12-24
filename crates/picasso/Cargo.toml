@@ -1,0 +1,8 @@
+[package]
+name = "picasso"
+description = "Shader assembler for the PICA200 GPU of the Nintendo 3DS"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
