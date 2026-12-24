@@ -65,7 +65,11 @@ pub(crate) fn atof(text: &[u8]) -> f64 {
     } else {
         match text {
             [b'0', b'x' | b'X', rest @ ..] => hex_float(rest),
-            _ => decimal(text),
+            _ => match decimal(text) {
+                Some(value) => value,
+                // Without a number there is nothing to negate.
+                None => return 0.0,
+            },
         }
     };
     if negative { -value } else { value }
@@ -75,7 +79,7 @@ fn digits(text: &[u8]) -> usize {
     text.iter().take_while(|c| c.is_ascii_digit()).count()
 }
 
-fn decimal(text: &[u8]) -> f64 {
+fn decimal(text: &[u8]) -> Option<f64> {
     let mut end = digits(text);
     let mut count = end;
     if text.get(end) == Some(&b'.') {
@@ -84,7 +88,7 @@ fn decimal(text: &[u8]) -> f64 {
         end += 1 + fraction;
     }
     if count == 0 {
-        return 0.0;
+        return None;
     }
     if matches!(text.get(end), Some(b'e' | b'E')) {
         let signed = usize::from(matches!(text.get(end + 1), Some(b'+' | b'-')));
@@ -96,7 +100,6 @@ fn decimal(text: &[u8]) -> f64 {
     std::str::from_utf8(&text[..end])
         .ok()
         .and_then(|number| number.parse().ok())
-        .unwrap_or(0.0)
 }
 
 /// The part of a hexadecimal float after `0x`.
@@ -167,6 +170,8 @@ mod tests {
         assert_eq!(atof(b"-.5e1x"), -5.0);
         assert_eq!(atof(b"2e+"), 2.0);
         assert_eq!(atof(b"."), 0.0);
+        assert!(atof(b"-Jan").is_sign_positive());
+        assert!(atof(b"-0").is_sign_negative());
         assert_eq!(atof(b"0x1.8p1"), 3.0);
         assert_eq!(atof(b"-Infinity"), f64::NEG_INFINITY);
     }
