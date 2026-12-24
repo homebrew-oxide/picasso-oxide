@@ -1,0 +1,8 @@
+picasso-oxide is a Rust rewrite of picasso.
+
+Upstream: https://github.com/devkitPro/picasso
+Based on commit: d522455ea59cd5cb9219c699b93eb7750039233c
+
+This is a modified version and not the original software. The upstream
+license and copyright notices apply and are kept in LICENSE.
+Copyright (c) 2014-2015, fincs
