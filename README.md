@@ -19,10 +19,11 @@ The language is described in the [picasso manual](https://github.com/devkitPro/p
 
 ## Install
 
-You need [rustup](https://rustup.rs), which reads `rust-toolchain.toml`.
+You need [rustup](https://rustup.rs/). It reads `rust-toolchain.toml` and installs the toolchain that the project names.
 
 ```sh
-cargo build --release   # the program is target/release/picasso
+# picasso, into ~/.cargo/bin
+cargo install --locked --git https://github.com/homebrew-oxide/picasso-oxide picasso
 ```
 
 ## Quick start
@@ -42,7 +43,7 @@ Save this as `tint.v.pica`:
 ```
 
 ```sh
-target/release/picasso -o tint.shbin -h tint_shbin.h tint.v.pica   # assemble the shader and write its header
+picasso -o tint.shbin -h tint_shbin.h tint.v.pica   # assemble the shader and write its header
 ```
 
 ## Options
@@ -56,11 +57,11 @@ target/release/picasso -o tint.shbin -h tint_shbin.h tint.v.pica   # assemble th
 
 ## Use it from a build script
 
-A program can assemble its shaders while Cargo builds it, without a separate tool. With the repository next to your project, add this to `Cargo.toml`:
+A program can assemble its shaders while Cargo builds it, without a separate tool. Add this to `Cargo.toml`:
 
 ```toml
 [build-dependencies]
-picasso = { path = "../picasso-oxide/crates/picasso" }
+picasso = { git = "https://github.com/homebrew-oxide/picasso-oxide" }
 ```
 
 This `build.rs` assembles the shader:
